@@ -1,0 +1,124 @@
+---
+"name": "poorrabbits"
+"services":
+  "app":
+    "environment":
+      "PGHOST": "database"
+      "PGPASSWORD": "${DATABASE_PASSWORD:?}"
+      "PGUSER": "postgres"
+      "REFLEX_ASYNC_DB_URL": "postgresql+psycopg://"
+      "REFLEX_DB_URL": "postgresql+psycopg://"
+    "depends_on":
+      "database":
+        "condition": "service_healthy"
+      "migration":
+        "condition": "service_completed_successfully"
+    "restart": "always"
+    "healthcheck":
+      "test":
+        - "CMD"
+        - "python"
+        - "-c"
+        - |-
+          from urllib.request import urlopen
+          urlopen('http://localhost:3000/_health')
+      "start_period": "120s"
+      "start_interval": "1s"
+    "cap_drop":
+      - "ALL"
+    "security_opt":
+      - "no-new-privileges:true"
+  "database":
+    "image": "docker.io/library/postgres:latest"
+    "pull_policy": "always"
+    "environment":
+      "POSTGRES_PASSWORD": "${DATABASE_PASSWORD:?}"
+    "volumes":
+      -
+        "type": "volume"
+        "source": "database-data"
+        "target": "/var/lib/postgresql"
+    "restart": "always"
+    "healthcheck":
+      "test":
+        - "CMD"
+        - "pg_isready"
+        - "--host=localhost"
+        - "--username=postgres"
+      "start_period": "30s"
+      "start_interval": "1s"
+    "cap_drop":
+      - "ALL"
+    "cap_add":
+      - "CHOWN"
+      - "DAC_OVERRIDE"
+      - "SETGID"
+      - "SETUID"
+    "security_opt":
+      - "no-new-privileges:true"
+  "migration":
+    "command":
+      - "db"
+      - "migrate"
+    "environment":
+      "PGHOST": "database"
+      "PGPASSWORD": "${DATABASE_PASSWORD:?}"
+      "PGUSER": "postgres"
+      "REFLEX_ASYNC_DB_URL": "postgresql+psycopg://"
+      "REFLEX_DB_URL": "postgresql+psycopg://"
+    "depends_on":
+      "database":
+        "condition": "service_healthy"
+    "restart": "no"
+    "cap_drop":
+      - "ALL"
+    "security_opt":
+      - "no-new-privileges:true"
+  "web-server":
+    "image": "docker.io/library/caddy:latest"
+    "pull_policy": "always"
+    "environment":
+      "SITE_ADDRESS": "${SITE_ADDRESS:-localhost}"
+    "ports":
+      -
+        "target": 443
+        "published": 8443
+      -
+        "target": 443
+        "published": 8443
+        "protocol": "udp"
+      -
+        "target": 80
+        "published": 8080
+    "volumes":
+      -
+        "type": "volume"
+        "source": "web-server-data"
+        "target": "/data"
+      -
+        "type": "bind"
+        "source": "./caddy"
+        "target": "/etc/caddy"
+        "read_only": true
+    "depends_on":
+      "app":
+        "condition": "service_healthy"
+    "restart": "always"
+    "healthcheck":
+      "test":
+        - "CMD"
+        - "curl"
+        - "--fail"
+        - "http://localhost:2019/config/"
+      "start_period": "10s"
+      "start_interval": "1s"
+    "cap_drop":
+      - "ALL"
+    "cap_add":
+      - "NET_BIND_SERVICE"
+    "security_opt":
+      - "no-new-privileges:true"
+"volumes":
+  "database-data": {}
+  "web-server-data": {}
+...

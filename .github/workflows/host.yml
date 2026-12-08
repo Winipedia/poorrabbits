@@ -1,0 +1,58 @@
+---
+"name": "Host"
+"on":
+  "workflow_call":
+    "secrets":
+      "DATABASE_PASSWORD":
+        "required": true
+      "SITE_ADDRESS":
+        "required": true
+      "SSH_HOST":
+        "required": true
+      "SSH_PRIVATE_KEY":
+        "required": true
+      "SSH_USER":
+        "required": true
+"permissions": {}
+"concurrency":
+  "group": "Host-${{ github.workflow }}-${{ github.ref }}"
+  "cancel-in-progress": false
+"run-name": "Host"
+"jobs":
+  "configure":
+    "name": "Configure"
+    "environment": "host"
+    "permissions":
+      "contents": "read"
+    "runs-on": "ubuntu-latest"
+    "timeout-minutes": 30
+    "steps":
+      -
+        "name": "Checkout Repository"
+        "id": "checkout-repository"
+        # ryl disable-line rule:line-length
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"  # v7.0.1
+        "with":
+          "persist-credentials": false
+      -
+        "name": "Create Private Key File"
+        "id": "create-private-key-file"
+        "shell": "bash"
+        "run": |-
+          cd "${RUNNER_TEMP}"
+          printf '%s\n' "${SSH_PRIVATE_KEY}" >ssh-private-key
+          chmod 600 ssh-private-key
+        "env":
+          "SSH_PRIVATE_KEY": "${{ secrets.SSH_PRIVATE_KEY }}"
+      -
+        "name": "Configure Host"
+        "id": "configure-host"
+        "shell": "bash"
+        "run": "bash scripts/host/configure.sh"
+        "env":
+          "DATABASE_PASSWORD": "${{ secrets.DATABASE_PASSWORD }}"
+          "SITE_ADDRESS": "${{ secrets.SITE_ADDRESS }}"
+          "SSH_HOST": "${{ secrets.SSH_HOST }}"
+          "SSH_PRIVATE_KEY": "${{ runner.temp }}/ssh-private-key"
+          "SSH_USER": "${{ secrets.SSH_USER }}"
+...

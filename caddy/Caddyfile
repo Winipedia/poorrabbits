@@ -1,0 +1,7 @@
+{
+	default_sni {$SITE_ADDRESS}
+}
+
+{$SITE_ADDRESS} {
+	reverse_proxy app:3000
+}

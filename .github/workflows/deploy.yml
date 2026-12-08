@@ -1,0 +1,70 @@
+---
+"name": "Deploy"
+"on":
+  "workflow_call":
+    "secrets":
+      "DATABASE_PASSWORD":
+        "required": true
+      "REPO_TOKEN":
+        "required": true
+      "SITE_ADDRESS":
+        "required": true
+      "SSH_HOST":
+        "required": true
+      "SSH_PRIVATE_KEY":
+        "required": true
+      "SSH_USER":
+        "required": true
+"permissions": {}
+"concurrency":
+  "group": "Deploy-${{ github.workflow }}-${{ github.ref }}"
+  "cancel-in-progress": false
+"run-name": "Deploy"
+"jobs":
+  "repository":
+    "name": "Repository"
+    "permissions":
+      "contents": "read"
+    "secrets":
+      "REPO_TOKEN": "${{ secrets.REPO_TOKEN }}"
+    "uses": "$/.github/workflows/repository.yml"
+  "documentation":
+    "name": "Documentation"
+    "permissions":
+      "contents": "read"
+      "id-token": "write"  # required
+      "pages": "write"  # required
+    "secrets":
+      "REPO_TOKEN": "${{ secrets.REPO_TOKEN }}"
+    "uses": "$/.github/workflows/documentation.yml"
+  "container-image":
+    "name": "Container Image"
+    "permissions":
+      "contents": "read"
+      "packages": "write"  # required
+    "uses": "$/.github/workflows/container-image.yml"
+  "host":
+    "name": "Host"
+    "permissions":
+      "contents": "read"
+    "secrets":
+      "DATABASE_PASSWORD": "${{ secrets.DATABASE_PASSWORD }}"
+      "SITE_ADDRESS": "${{ secrets.SITE_ADDRESS }}"
+      "SSH_HOST": "${{ secrets.SSH_HOST }}"
+      "SSH_PRIVATE_KEY": "${{ secrets.SSH_PRIVATE_KEY }}"
+      "SSH_USER": "${{ secrets.SSH_USER }}"
+    "uses": "$/.github/workflows/host.yml"
+  "web-app":
+    "name": "Web App"
+    "permissions":
+      "contents": "read"
+      "packages": "read"  # required
+    "secrets":
+      "SSH_HOST": "${{ secrets.SSH_HOST }}"
+      "SSH_PRIVATE_KEY": "${{ secrets.SSH_PRIVATE_KEY }}"
+      "SSH_USER": "${{ secrets.SSH_USER }}"
+    "needs":
+      - "container-image"
+      - "host"
+    "uses": "$/.github/workflows/web-app.yml"
+...

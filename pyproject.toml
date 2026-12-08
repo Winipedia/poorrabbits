@@ -1,0 +1,144 @@
+[project]
+name = "poorrabbits"
+version = "0.1.0"
+description = "A social media platform to tell people why you are a poor rabbit."
+readme = "README.md"
+requires-python = ">=3.15"
+license = "MIT"
+license-files = [
+  "LICENSE",
+]
+authors = [
+  { name = "Winipedia", email = "winipedia@gmx.de" },
+]
+maintainers = [
+  { name = "Winipedia", email = "winipedia@gmx.de" },
+]
+dependencies = [
+  "psycopg[binary]>=3.3.10",
+  "pyrig-runtime>=3.28.12",
+  "reflex[db]>=0.11.0",
+  "sqlalchemy-abstractions>=0.1.1",
+]
+
+[project.urls]
+Changelog = "https://github.com/Winipedia/poorrabbits/releases"
+Documentation = "https://Winipedia.github.io/poorrabbits"
+Homepage = "https://github.com/Winipedia/poorrabbits"
+Issues = "https://github.com/Winipedia/poorrabbits/issues"
+Source = "https://github.com/Winipedia/poorrabbits"
+
+[project.scripts]
+poorrabbits = "pyrig_runtime.rig.cli.main:main"
+
+[dependency-groups]
+dev = [
+  "actionlint-py>=1.7.12.25",
+  "bandit>=1.9.4",
+  "deptry>=0.25.1",
+  "detect-secrets>=1.5.0",
+  "hypofuzz>=25.11.1",
+  "hypothesis>=6.170.34",
+  "mkdocstrings[python]>=1.0.8",
+  "podman-compose>=1.6.0",
+  "pre-commit-hooks>=6.0.0",
+  "prek>=0.6.1",
+  "pyflakes>=4.1.0",
+  "pyorder>=1.1.12",
+  "pyrig-opensource>=1.4.12",
+  "pyrig-webapp-db>=0.7.3",
+  "pytest>=9.2.0",
+  "pytest-cov>=7.1.0",
+  "pytest-randomly>=5.1.0",
+  "pytest-xdist>=3.8.0",
+  "ruff>=0.17.6",
+  "rumdl>=0.4.0",
+  "ryl>=0.30.0",
+  "shellcheck-py>=0.11.0.1",
+  "shfmt-py>=4.3.0",
+  "tombi>=1.11.4",
+  "ty>=1.3.0",
+  "typos>=1.53.0",
+  "vulture>=2.16",
+  "zensical>=0.1.6",
+  "zizmor>=1.33.1",
+]
+
+[build-system]
+requires = [
+  "uv-build",
+]
+build-backend = "uv_build"
+
+[tool.deptry]
+root = "src"
+
+[tool.deptry.per_rule_ignores]
+DEP002 = [
+  "psycopg",
+  "pyrig-runtime",
+  "reflex",
+  "sqlalchemy-abstractions",
+]
+
+[tool.pytest]
+addopts = [
+  "--cov-branch",
+  "--cov-fail-under=100",
+  "--cov-report=term-missing:skip-covered",
+  "--cov-report=xml",
+  "--cov=poorrabbits",
+  "--dist=worksteal",
+  "--numprocesses=auto",
+  "--report-chars=a",
+]
+filterwarnings = [
+  "error",
+]
+strict = true
+testpaths = [
+  "tests",
+]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+ignore = [
+  "CPY001",
+]
+select = [
+  "ALL",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+  "S101",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ryl.lint]
+strict = true
+
+[tool.ryl.lint.rules]
+ALL = "enable"
+key-ordering = "disable"
+yaml-directive = "disable"
+
+[tool.ty.rules]
+all = "error"
+
+[tool.typos.default]
+extend-ignore-re = [
+  "(?m)^.*spellchecker:disable-line.*$",
+  "(?m)^.*spellchecker:disable-next-line.*\n.*",
+]
+locale = "en-us"
+
+[tool.vulture]
+paths = [
+  "src",
+  "vulture_whitelist.py",
+]

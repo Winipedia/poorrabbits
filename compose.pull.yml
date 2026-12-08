@@ -1,0 +1,9 @@
+---
+"services":
+  "app":
+    "image": "ghcr.io/winipedia/poorrabbits:latest"
+    "pull_policy": "always"
+  "migration":
+    "image": "ghcr.io/winipedia/poorrabbits:latest"
+    "pull_policy": "always"
+...
