@@ -1,1 +1,1 @@
-"""Package initialization."""
+"""Poor Rabbits social application."""

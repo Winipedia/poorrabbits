@@ -1,0 +1,47 @@
+"""Test module."""
+
+import asyncio
+
+lazy from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+
+from poorrabbits.models.post import Post
+
+
+class TestPost:
+    """Test class."""
+
+    def test_comments(self, db_sessions: async_sessionmaker[AsyncSession]) -> None:
+        """Test method."""
+
+        async def check() -> None:
+            async with db_sessions.begin() as session:
+                post = Post(text="Post")
+                other = Post(text="Other")
+                session.add_all([post, other])
+                await session.flush()
+                reply = Post(text="Reply", parent_id=post.id)
+                session.add_all([reply, Post(text="Other reply", parent_id=other.id)])
+                await session.flush()
+                session.add(Post(text="Nested reply", parent_id=reply.id))
+
+            async with db_sessions() as session:
+                comments = list(await session.scalars(post.comments()))
+                assert [comment.text for comment in comments] == ["Reply"]
+
+        asyncio.run(check())
+
+    def test_posts(self, db_sessions: async_sessionmaker[AsyncSession]) -> None:
+        """Test method."""
+
+        async def check() -> None:
+            async with db_sessions.begin() as session:
+                post = Post(text="Post")
+                session.add(post)
+                await session.flush()
+                session.add(Post(text="Reply", parent_id=post.id))
+
+            async with db_sessions() as session:
+                posts = list(await session.scalars(Post.posts()))
+                assert [post.text for post in posts] == ["Post"]
+
+        asyncio.run(check())

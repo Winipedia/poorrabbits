@@ -1,10 +1,8 @@
 """Test module."""
 
-import reflex as rx
-
-from poorrabbits.app import index
+from poorrabbits.app import app
 
 
-def test_index() -> None:
+def test_pages() -> None:
     """Test function."""
-    assert isinstance(index(), rx.Component)
+    assert set(app._unevaluated_pages) == {"index", "create-post"}  # noqa: SLF001

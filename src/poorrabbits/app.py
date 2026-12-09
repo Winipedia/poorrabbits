@@ -2,11 +2,9 @@
 
 import reflex as rx
 
-
-def index() -> rx.Component:
-    """A simple page."""
-    return rx.el.p("Are you a poor rabbit?")
-
+from poorrabbits.pages.index import IndexState, index
+from poorrabbits.pages.posts.create import create_post
 
 app = rx.App()
-app.add_page(index)
+app.add_page(index, on_load=IndexState.load_posts)
+app.add_page(create_post)
