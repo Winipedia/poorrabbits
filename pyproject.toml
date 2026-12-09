@@ -1,6 +1,6 @@
 [project]
 name = "poorrabbits"
-version = "0.1.2"
+version = "0.2.0"
 description = "A social media platform to tell people why you are a poor rabbit."
 readme = "README.md"
 requires-python = ">=3.15"
