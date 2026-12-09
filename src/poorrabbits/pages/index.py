@@ -20,10 +20,10 @@ def index() -> rx.Component:
             width="100%",
         ),
         rx.foreach(
-            IndexState.posts,
+            IndexState.posts.values(),
             lambda post: rx.card(
                 rx.text(post.text, align="center", overflow_wrap="anywhere"),
-                rx.box(
+                rx.el.button(
                     rx.icon(
                         "heart",
                         color="#ef4444",
@@ -42,12 +42,17 @@ def index() -> rx.Component:
                         padding="0 12px",
                         white_space="nowrap",
                     ),
-                    role="img",
-                    aria_label=f"{post.likes} likes",
+                    type="button",
+                    on_click=IndexState.like_post(post.id),
+                    aria_label=f"Like post, {post.likes} likes",
                     position="relative",
                     display="flex",
                     align_items="center",
                     justify_content="center",
+                    background="transparent",
+                    border="0",
+                    padding="0",
+                    cursor="pointer",
                     width="max-content",
                     min_width="36px",
                     aspect_ratio="1",
@@ -85,10 +90,15 @@ def compact_likes(value: NumberVar[int]) -> CustomVarOperationReturn[str]:
 class IndexState(rx.State):
     """State for the index page."""
 
-    posts: list[Post]
+    posts: dict[int, Post]
+
+    @rx.event
+    async def like_post(self, post_id: int) -> None:
+        """Add a like to a post."""
+        await self.posts[post_id].like()
 
     @rx.event
     async def load_posts(self) -> None:
         """Load top-level posts."""
         async with session() as db:
-            self.posts = list(await db.scalars(Post.posts()))
+            self.posts = {post.id: post for post in await db.scalars(Post.posts())}

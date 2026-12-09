@@ -57,7 +57,7 @@ class CreatePostState(rx.State):
         """
         text = form_data["text"]
 
-        async with session() as db, db.begin():
+        async with session() as db:
             db.add(Post(text=text))
 
         return rx.redirect(page_url(index))

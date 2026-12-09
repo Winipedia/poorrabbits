@@ -29,7 +29,7 @@ class TestCreatePostState:
         db_sessions: async_sessionmaker[AsyncSession],
     ) -> None:
         """Test method."""
-        monkeypatch.setattr(create_module, "session", db_sessions)
+        monkeypatch.setattr(create_module, "session", db_sessions.begin)
 
         async def check() -> None:
             state = CreatePostState(_reflex_internal_init=True)  # ty: ignore[unknown-argument]

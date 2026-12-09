@@ -2,9 +2,11 @@
 
 from typing import Self
 
-from sqlalchemy import ForeignKey, Select, select
+from sqlalchemy import ForeignKey, Select, select, update
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy_abstractions.models import Model
+
+from poorrabbits.core.database import session
 
 
 class Post(Model):
@@ -23,3 +25,10 @@ class Post(Model):
     def comments(self) -> Select[Post]:
         """Return a query for this post's direct replies."""
         return select(Post).where(Post.parent_id == self.id)
+
+    async def like(self) -> None:
+        """Add a like to this post."""
+        async with session() as db:
+            await db.execute(
+                update(Post).where(Post.id == self.id).values(likes=Post.likes + 1),
+            )
