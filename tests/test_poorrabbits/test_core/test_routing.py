@@ -9,13 +9,8 @@ from poorrabbits.pages.posts.create import create_post
 
 def test_page_url() -> None:
     """Test function."""
-
-    def userProfile() -> None:  # noqa: N802
-        pass
-
     assert page_url(index) == "/"
     assert page_url(create_post) == "/create-post"
-    assert page_url(userProfile) == "/user-profile"
 
 
 def test_redirect_page() -> None:

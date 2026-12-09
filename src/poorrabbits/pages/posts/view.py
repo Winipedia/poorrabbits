@@ -1,0 +1,83 @@
+"""Post detail page and its state."""
+
+import reflex as rx
+
+from poorrabbits.components.post import PostCardState, post_card
+from poorrabbits.core.database import session
+from poorrabbits.models.post import Post
+
+
+def view_post() -> rx.Component:
+    """Build the post and comments page."""
+    return rx.vstack(
+        rx.cond(
+            ViewPostState.post,
+            rx.vstack(
+                rx.heading("Post"),
+                post_card(
+                    ViewPostState.posts[ViewPostState.post.id],
+                    ViewPostState,
+                ),
+                rx.heading("Comments", size="5"),
+                rx.foreach(
+                    ViewPostState.comments,
+                    lambda comment: post_card(
+                        ViewPostState.posts[comment.id],
+                        ViewPostState,
+                    ),
+                ),
+                rx.form(
+                    rx.vstack(
+                        rx.text_area(
+                            name="text",
+                            aria_label="Write a comment",
+                            placeholder="Write a comment...",
+                            width="100%",
+                        ),
+                        rx.button("Comment", type="submit"),
+                        align="stretch",
+                        width="100%",
+                    ),
+                    on_submit=ViewPostState.create_comment,
+                    reset_on_submit=True,
+                    width="100%",
+                ),
+                align="stretch",
+                width="100%",
+            ),
+            rx.text("Loading post..."),
+        ),
+        align="stretch",
+        width="100%",
+        max_width="40em",
+        margin="0 auto",
+        padding="2em 1em",
+    )
+
+
+class ViewPostState(PostCardState):
+    """State for the post detail page."""
+
+    post: Post
+    comments: list[Post]
+
+    @rx.event
+    async def create_comment(self, form_data: dict[str, str]) -> None:
+        """Create a comment on the displayed post."""
+        comment = Post(text=form_data["text"], parent_id=self.post.id)
+        async with session() as db:
+            db.add(comment)
+        self.posts[comment.id] = comment
+        self.comments.append(comment)
+
+    @rx.event
+    async def load_post(self) -> None:
+        """Load the selected post and its direct comments."""
+        post_id = int(self.post_id)  # ty: ignore[missing-attribute]
+        async with session() as db:
+            post = await db.get_one(Post, post_id)
+            comments = list(await db.scalars(post.comments()))
+
+        self.post = post
+        self.comments = comments
+        self.posts = {post.id: post, **{comment.id: comment for comment in comments}}

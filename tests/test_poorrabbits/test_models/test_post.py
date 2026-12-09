@@ -45,7 +45,7 @@ class TestPost:
                 post = Post(text="Post")
                 session.add(post)
 
-            await post.like()
+            await Post.like(post.id)
             async with db_sessions() as session:
                 saved = await session.get_one(Post, post.id)
                 assert saved.likes == 1

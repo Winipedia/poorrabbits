@@ -1,9 +1,8 @@
 """Index page and its state."""
 
 import reflex as rx
-from reflex.vars import NumberVar, var_operation, var_operation_return
-lazy from reflex.vars.base import CustomVarOperationReturn
 
+from poorrabbits.components.post import PostCardState, post_card
 from poorrabbits.core.database import session
 from poorrabbits.core.routing import redirect_page
 from poorrabbits.models.post import Post
@@ -21,48 +20,7 @@ def index() -> rx.Component:
         ),
         rx.foreach(
             IndexState.posts.values(),
-            lambda post: rx.card(
-                rx.text(post.text, align="center", overflow_wrap="anywhere"),
-                rx.el.button(
-                    rx.icon(
-                        "heart",
-                        color="#ef4444",
-                        fill="#ef4444",
-                        position="absolute",
-                        width="100%",
-                        height="100%",
-                    ),
-                    rx.text(
-                        compact_likes(post.likes),
-                        position="relative",
-                        color="black",
-                        font_size="10px",
-                        font_weight="bold",
-                        line_height="1",
-                        padding="0 12px",
-                        white_space="nowrap",
-                    ),
-                    type="button",
-                    on_click=IndexState.like_post(post.id),
-                    aria_label=f"Like post, {post.likes} likes",
-                    position="relative",
-                    display="flex",
-                    align_items="center",
-                    justify_content="center",
-                    background="transparent",
-                    border="0",
-                    padding="0",
-                    cursor="pointer",
-                    width="max-content",
-                    min_width="36px",
-                    aspect_ratio="1",
-                    margin_left="auto",
-                    margin_top="0.5em",
-                    margin_right="-6px",
-                    margin_bottom="-6px",
-                ),
-                width="100%",
-            ),
+            lambda post: post_card(post, IndexState),
         ),
         align="center",
         spacing="4",
@@ -73,29 +31,8 @@ def index() -> rx.Component:
     )
 
 
-@var_operation
-def compact_likes(value: NumberVar[int]) -> CustomVarOperationReturn[str]:
-    """Build a Reflex expression that formats a like count in compact notation."""
-    return var_operation_return(
-        js_expression=f"""
-            new Intl.NumberFormat("en", {{
-                notation: "compact",
-                maximumFractionDigits: 1,
-            }}).format({value!s})
-        """,
-        var_type=str,
-    )
-
-
-class IndexState(rx.State):
+class IndexState(PostCardState):
     """State for the index page."""
-
-    posts: dict[int, Post]
-
-    @rx.event
-    async def like_post(self, post_id: int) -> None:
-        """Add a like to a post."""
-        await self.posts[post_id].like()
 
     @rx.event
     async def load_posts(self) -> None:

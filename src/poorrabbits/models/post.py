@@ -3,7 +3,7 @@
 from typing import Self
 
 from sqlalchemy import ForeignKey, Select, select, update
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy_abstractions.models import Model
 
 from poorrabbits.core.database import session
@@ -15,7 +15,14 @@ class Post(Model):
     text: Mapped[str] = mapped_column()
     likes: Mapped[int] = mapped_column(default=0)
     parent_id: Mapped[int | None] = mapped_column(ForeignKey("post.id"), default=None)
-    parent: Mapped[Post | None] = relationship(remote_side=lambda: Post.id, init=False)
+
+    @classmethod
+    async def like(cls, id_: int) -> None:
+        """Add a like to a post."""
+        async with session() as db:
+            await db.execute(
+                update(cls).where(cls.id == id_).values(likes=cls.likes + 1),
+            )
 
     @classmethod
     def posts(cls) -> Select[Self]:
@@ -25,10 +32,3 @@ class Post(Model):
     def comments(self) -> Select[Post]:
         """Return a query for this post's direct replies."""
         return select(Post).where(Post.parent_id == self.id)
-
-    async def like(self) -> None:
-        """Add a like to this post."""
-        async with session() as db:
-            await db.execute(
-                update(Post).where(Post.id == self.id).values(likes=Post.likes + 1),
-            )

@@ -4,9 +4,7 @@ import reflex as rx
 lazy from reflex.event import EventSpec
 
 from poorrabbits.core.database import session
-from poorrabbits.core.routing import page_url
 from poorrabbits.models.post import Post
-lazy from poorrabbits.pages.index import index
 
 
 def create_post() -> rx.Component:
@@ -47,17 +45,18 @@ class CreatePostState(rx.State):
 
     @rx.event
     async def create(self, form_data: dict[str, str]) -> EventSpec:
-        """Save a post and return a redirect event for the feed.
+        """Save a post and return a redirect event for its page.
 
         Args:
             form_data: Submitted form values, including `text`.
 
         Returns:
-            A Reflex redirect event for the feed.
+            A Reflex redirect event for the post.
         """
         text = form_data["text"]
 
+        post = Post(text=text)
         async with session() as db:
-            db.add(Post(text=text))
+            db.add(post)
 
-        return rx.redirect(page_url(index))
+        return rx.redirect(f"/post/{post.id}")
