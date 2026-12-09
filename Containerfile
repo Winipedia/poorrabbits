@@ -4,6 +4,7 @@ WORKDIR /poorrabbits
 COPY --from=docker.io/oven/bun:slim /usr/local/bin/bun /usr/local/bin/bun
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 COPY LICENSE README.md alembic.ini pyproject.toml rxconfig.py uv.lock ./
+COPY assets assets
 COPY migrations migrations
 COPY src/poorrabbits src/poorrabbits
 

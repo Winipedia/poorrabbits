@@ -1,0 +1,17 @@
+.radix-themes {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--color-background) 75%, transparent),
+      color-mix(in srgb, var(--color-background) 75%, transparent)
+    ),
+    var(--background, none);
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .radix-themes {
+    background-position: 30% center;
+  }
+}
