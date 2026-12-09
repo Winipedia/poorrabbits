@@ -58,3 +58,62 @@
 > A social media platform to tell people why you are a poor rabbit.
 
 ---
+
+## What is poorrabbits?
+
+poorrabbits is a small full-stack web application built with
+[Reflex](https://reflex.dev). Users can create posts, browse a feed,
+open a post to read and write comments, and like posts and comments.
+Every page shows a randomly chosen rabbit photo as the background.
+
+## Features
+
+- **Feed**: the home page lists all top-level posts.
+- **Posts**: a form page creates a new post and redirects to it.
+- **Comments**: each post page shows its direct replies and a comment form.
+- **Likes**: posts and comments have a heart button with a compact
+  like counter (for example `1.5K`).
+
+## How it works
+
+- The UI, state, and event handling are written entirely in Python
+  with Reflex; no separate JavaScript frontend is maintained.
+- Data is stored in PostgreSQL and accessed through async SQLAlchemy
+  sessions.
+- A single `Post` table holds both posts and comments: a row with a
+  `parent_id` is a comment on its parent post.
+- Database schema changes are managed with Alembic migrations.
+- In production, the app, the database, a one-shot migration job, and
+  a Caddy reverse proxy run as containers via Podman Compose.
+
+## Running with Podman
+
+Build and start the full stack (app, database, migrations, web server):
+Set the `DATABASE_PASSWORD` environment variable before running the build script:
+
+```bash
+bash scripts/compose-up.sh build
+```
+
+To use the prebuilt image from GHCR instead of building locally:
+
+```bash
+bash scripts/compose-up.sh pull
+```
+
+The application is then served at `https://localhost`.
+
+To create a new migration after changing a model:
+
+```bash
+./scripts/make-migrations.sh "describe your change"
+```
+
+## Testing
+
+The test suite mirrors the source layout and runs against an in-memory
+SQLite database with 100% branch coverage enforced:
+
+```bash
+uv run pytest
+```

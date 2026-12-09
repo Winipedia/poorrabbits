@@ -58,3 +58,30 @@
 > A social media platform to tell people why you are a poor rabbit.
 
 ---
+
+You can visit the site at: <https://poorrabbits.com>
+
+## Features
+
+- Create and browse posts.
+- Open a post and read or add comments.
+- Like posts and comments.
+- Random rabbit artwork in the page background.
+
+## Run with Podman locally
+
+Set a database password in the `.env` file and start the application:
+
+```bash
+bash scripts/compose-up.sh build
+```
+
+The app is then available at: `https://localhost`
+
+## Tests
+
+Run the test suite with:
+
+```bash
+uv run pytest
+```
