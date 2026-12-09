@@ -1,4 +1,4 @@
-"""Post display components."""
+"""Components for displaying and interacting with posts."""
 
 import reflex as rx
 from reflex.vars import NumberVar, var_operation, var_operation_return
@@ -8,7 +8,7 @@ from poorrabbits.models.post import Post
 
 
 def post_card(post: Post, state: type[PostCardState]) -> rx.Component:
-    """Build a clickable post card with a like button."""
+    """Build a post card with a link to the post and a like button."""
     return rx.card(
         rx.link(
             rx.el.span(),
@@ -69,7 +69,7 @@ def post_card(post: Post, state: type[PostCardState]) -> rx.Component:
 
 @var_operation
 def compact_likes(value: NumberVar[int] | int) -> CustomVarOperationReturn[str]:
-    """Build a Reflex expression that formats a like count in compact notation."""
+    """Build a Reflex expression for a like count in compact notation."""
     return var_operation_return(
         js_expression=f"""
             new Intl.NumberFormat("en", {{
@@ -82,12 +82,12 @@ def compact_likes(value: NumberVar[int] | int) -> CustomVarOperationReturn[str]:
 
 
 class PostCardState(rx.State):
-    """State for post card actions."""
+    """Store posts and handle like actions."""
 
     posts: dict[int, Post]
 
     @rx.event
     async def like_post(self, post_id: int) -> None:
-        """Add a like to a post."""
+        """Add one like to a post and update its local state."""
         await Post.like(post_id)
         self.posts[post_id].likes += 1

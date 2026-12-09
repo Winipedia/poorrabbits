@@ -1,4 +1,4 @@
-"""Page for creating a post."""
+"""Post creation page and state."""
 
 import reflex as rx
 lazy from reflex.event import EventSpec
@@ -8,7 +8,7 @@ from poorrabbits.models.post import Post
 
 
 def create_post() -> rx.Component:
-    """Build the post creation form."""
+    """Build a form for submitting a new post."""
     return rx.vstack(
         rx.heading("Create post"),
         rx.form(
@@ -41,11 +41,11 @@ def create_post() -> rx.Component:
 
 
 class CreatePostState(rx.State):
-    """State for creating a post."""
+    """Handle post creation submissions."""
 
     @rx.event
     async def create(self, form_data: dict[str, str]) -> EventSpec:
-        """Save a post and return a redirect event for its page.
+        """Create a post from the submitted form and redirect to it.
 
         Args:
             form_data: Submitted form values, including `text`.

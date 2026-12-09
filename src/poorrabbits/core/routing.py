@@ -1,4 +1,4 @@
-"""Utilities for Reflex page routes."""
+"""Helpers for building Reflex page routes and redirects."""
 
 lazy from types import FunctionType
 

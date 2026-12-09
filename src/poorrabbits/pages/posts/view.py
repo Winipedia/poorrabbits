@@ -1,4 +1,4 @@
-"""Post detail page and its state."""
+"""Post detail page and state."""
 
 import reflex as rx
 
@@ -8,7 +8,7 @@ from poorrabbits.models.post import Post
 
 
 def view_post() -> rx.Component:
-    """Build the post and comments page."""
+    """Build the post detail page with its comments and comment form."""
     return rx.vstack(
         rx.cond(
             ViewPostState.post,
@@ -56,14 +56,14 @@ def view_post() -> rx.Component:
 
 
 class ViewPostState(PostCardState):
-    """State for the post detail page."""
+    """Manage the displayed post and its comments."""
 
     post: Post
     comments: list[Post]
 
     @rx.event
     async def create_comment(self, form_data: dict[str, str]) -> None:
-        """Create a comment on the displayed post."""
+        """Create a reply to the displayed post."""
         comment = Post(text=form_data["text"], parent_id=self.post.id)
         async with session() as db:
             db.add(comment)
@@ -72,7 +72,7 @@ class ViewPostState(PostCardState):
 
     @rx.event
     async def load_post(self) -> None:
-        """Load the selected post and its direct comments."""
+        """Load the selected post and its direct replies."""
         post_id = int(self.post_id)  # ty: ignore[missing-attribute]
         async with session() as db:
             post = await db.get_one(Post, post_id)

@@ -1,4 +1,4 @@
-"""Index page and its state."""
+"""Feed page and its state."""
 
 import reflex as rx
 
@@ -10,7 +10,7 @@ from poorrabbits.pages.posts.create import create_post
 
 
 def index() -> rx.Component:
-    """Build the feed page with a vertical list of posts."""
+    """Build the feed page with posts and a link to create one."""
     return rx.vstack(
         rx.heading("Posts"),
         rx.flex(
@@ -32,10 +32,10 @@ def index() -> rx.Component:
 
 
 class IndexState(PostCardState):
-    """State for the index page."""
+    """Manage the posts loaded for the feed."""
 
     @rx.event
     async def load_posts(self) -> None:
-        """Load top-level posts."""
+        """Load posts that do not have a parent post."""
         async with session() as db:
             self.posts = {post.id: post for post in await db.scalars(Post.posts())}

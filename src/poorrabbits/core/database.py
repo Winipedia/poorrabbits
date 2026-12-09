@@ -1,4 +1,4 @@
-"""Database utilities."""
+"""Utilities for managing async database sessions."""
 
 from functools import cache
 lazy from contextlib import AbstractAsyncContextManager
@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 
 def session() -> AbstractAsyncContextManager[AsyncSession]:
-    """Create a transactional async database session context."""
+    """Return a transactional async session context manager."""
     return session_factory().begin()
 
 

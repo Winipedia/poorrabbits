@@ -1,4 +1,4 @@
-"""Post model and queries."""
+"""Post model and query helpers."""
 
 from typing import Self
 
@@ -10,7 +10,7 @@ from poorrabbits.core.database import session
 
 
 class Post(Model):
-    """A post or a reply to another post."""
+    """A post or reply, optionally linked to a parent post."""
 
     text: Mapped[str] = mapped_column()
     likes: Mapped[int] = mapped_column(default=0)
@@ -18,7 +18,7 @@ class Post(Model):
 
     @classmethod
     async def like(cls, id_: int) -> None:
-        """Add a like to a post."""
+        """Increment a post's like count."""
         async with session() as db:
             await db.execute(
                 update(cls).where(cls.id == id_).values(likes=cls.likes + 1),
@@ -26,9 +26,9 @@ class Post(Model):
 
     @classmethod
     def posts(cls) -> Select[Self]:
-        """Return a query for top-level posts."""
+        """Return a query for posts without a parent."""
         return select(cls).where(cls.parent_id.is_(None))
 
     def comments(self) -> Select[Post]:
-        """Return a query for this post's direct replies."""
+        """Return a query for direct replies to this post."""
         return select(Post).where(Post.parent_id == self.id)
