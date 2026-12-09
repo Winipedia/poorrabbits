@@ -25,7 +25,6 @@ def create_post() -> rx.Component:
                 ),
                 rx.hstack(
                     rx.button("Create post", type="submit"),
-                    rx.link("Cancel", href=page_url(index)),
                     align="center",
                 ),
                 align="stretch",

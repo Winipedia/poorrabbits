@@ -14,7 +14,8 @@ from poorrabbits.pages.posts.create import CreatePostState, create_post
 
 def test_create_post() -> None:
     """Test function."""
-    assert isinstance(create_post(), rx.Component)
+    page = create_post()
+    assert isinstance(page, rx.Component)
 
 
 class TestCreatePostState:
