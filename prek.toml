@@ -200,7 +200,9 @@ entry = "uv run hadolint"
 args = [
   "--failure-threshold=style",
 ]
-files = "^Containerfile$"
+types = [
+  "dockerfile",
+]
 stages = [
   "pre-commit",
 ]
