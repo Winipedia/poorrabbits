@@ -1357,7 +1357,7 @@ wheels = [
 
 [[package]]
 name = "pyrig-webapp-db"
-version = "0.7.10"
+version = "0.7.13"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "alembic" },
@@ -1370,9 +1370,9 @@ dependencies = [
     { name = "sqlalchemy-abstractions" },
     { name = "sqlmodel" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d1/3e/2d1af7b1074502e97d2895743adfd30681093cce3aef1d9b30ca11131f0a/pyrig_webapp_db-0.7.10.tar.gz", hash = "sha256:9ba353b803d318a58faa880d8f22f254df48502766c624d715adce8560bd6d32", size = 16223, upload-time = "2026-12-11T21:33:48.456Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/72/95/88470dd2fc180c2843f6744c2607618f9ea0fe838ae65b516faa9baf195e/pyrig_webapp_db-0.7.13.tar.gz", hash = "sha256:0cf7c34a954451924f4f2ce57483836ee0ed2bae5fcf4f5aee2db51d37890167", size = 16244, upload-time = "2026-12-11T22:57:55.124Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1f/2c/2267674a414819cee3a2bf4899565a152467b7b09216776cd826b632e41b/pyrig_webapp_db-0.7.10-py3-none-any.whl", hash = "sha256:28c93092d41464a90a34c236d23254809ee6afe87efc8fa49f96fc9f49872557", size = 21757, upload-time = "2026-12-11T21:33:47.694Z" },
+    { url = "https://files.pythonhosted.org/packages/cb/65/86dff416271efc8fc859d438d023dc48c23db52a456053921e5ea95114d9/pyrig_webapp_db-0.7.13-py3-none-any.whl", hash = "sha256:74658466c8132a51fee68e3fa68ca3ffbda99aadad1fb61682006a02517f0361", size = 21778, upload-time = "2026-12-11T22:57:54.369Z" },
 ]
 
 [[package]]
