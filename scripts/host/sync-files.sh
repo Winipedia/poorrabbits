@@ -7,7 +7,7 @@ paths=(
   caddy
   scripts/compose-up.sh
   compose.yml
-  compose.pull.yml
+  compose-modes/pull.yml
 )
 
 project_sync "${paths[@]}"

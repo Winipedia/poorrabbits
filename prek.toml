@@ -193,6 +193,23 @@ groups = [
 priority = 10
 
 [[repos.hooks]]
+id = "lint-compose"
+name = "lint compose"
+language = "system"
+entry = "uv run compose-lint"
+types = [
+  "yaml",
+]
+files = "^compose[^/]*$"
+stages = [
+  "pre-commit",
+]
+groups = [
+  "all",
+]
+priority = 10
+
+[[repos.hooks]]
 id = "lint-containerfile"
 name = "lint containerfile"
 language = "system"
