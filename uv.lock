@@ -498,26 +498,6 @@ wheels = [
 ]
 
 [[package]]
-name = "hypofuzz"
-version = "25.11.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "black" },
-    { name = "coverage" },
-    { name = "hypercorn" },
-    { name = "hypothesis", extra = ["cli", "watchdog"] },
-    { name = "libcst" },
-    { name = "psutil" },
-    { name = "pytest" },
-    { name = "starlette" },
-    { name = "trio" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/9e/59/4d1f496062e736ad389f5a4deefa2771eaff9ed4f0f431e18ba8c36c6b76/hypofuzz-25.11.1.tar.gz", hash = "sha256:717a12481378e77c3fd7a44f2c03e17252591ed7e7e5fd2f714d33d7ad1cface", size = 325627, upload-time = "2025-11-03T23:33:57.462Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/ab/a3de6092e8cdb2c87e307b49d22dd88026189942587a17ac1b1e7f31c82c/hypofuzz-25.11.1-py3-none-any.whl", hash = "sha256:b68b924b187bd4bab4e11ff54126d20129938fca6c35d293a68b11fe9e96bb2a", size = 1964067, upload-time = "2025-11-03T23:33:56.224Z" },
-]
-
-[[package]]
 name = "hypothesis"
 version = "6.173.0"
 source = { registry = "https://pypi.org/simple" }
@@ -565,12 +545,16 @@ wheels = [
 ]
 
 [package.optional-dependencies]
-cli = [
+fuzz = [
     { name = "black" },
     { name = "click" },
+    { name = "hypercorn" },
+    { name = "libcst" },
+    { name = "psutil" },
+    { name = "pytest" },
     { name = "rich" },
-]
-watchdog = [
+    { name = "starlette" },
+    { name = "trio" },
     { name = "watchdog" },
 ]
 
@@ -923,7 +907,7 @@ wheels = [
 
 [[package]]
 name = "poorrabbits"
-version = "0.2.3"
+version = "0.2.4"
 source = { editable = "." }
 dependencies = [
     { name = "psycopg", extra = ["binary"] },
@@ -940,8 +924,7 @@ dev = [
     { name = "deptry" },
     { name = "detect-secrets" },
     { name = "hadolint-py" },
-    { name = "hypofuzz" },
-    { name = "hypothesis" },
+    { name = "hypothesis", extra = ["fuzz"] },
     { name = "mkdocstrings", extra = ["python"] },
     { name = "podman-compose" },
     { name = "pre-commit-hooks" },
@@ -983,8 +966,7 @@ dev = [
     { name = "deptry", specifier = ">=0.25.1" },
     { name = "detect-secrets", specifier = ">=1.5.0" },
     { name = "hadolint-py", specifier = ">=2.16.1.0" },
-    { name = "hypofuzz", specifier = ">=25.11.1" },
-    { name = "hypothesis", specifier = ">=6.170.34" },
+    { name = "hypothesis", extras = ["fuzz"], specifier = ">=6.173.0" },
     { name = "mkdocstrings", extras = ["python"], specifier = ">=1.0.8" },
     { name = "podman-compose", specifier = ">=1.6.0" },
     { name = "pre-commit-hooks", specifier = ">=6.0.0" },
@@ -1224,7 +1206,7 @@ wheels = [
 
 [[package]]
 name = "pyrig"
-version = "19.69.5"
+version = "19.70.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "inquirerpy" },
@@ -1235,9 +1217,9 @@ dependencies = [
     { name = "tomli-w" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5f/2e/53e45d3948284f765252c0ac496e7dcd0680617bdc809c97b0d59e139c4e/pyrig-19.69.5.tar.gz", hash = "sha256:0d3eefef35b821c0d4d28a77d206c8d6b6d9789a11cfef38ed4e9f6dff1e56c1", size = 117412, upload-time = "2026-12-09T13:35:16.423Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9c/d2/cddee28e36f1e22f5dd6a05062752417ebd0f4c653a0bc876cca5e1a6f77/pyrig-19.70.0.tar.gz", hash = "sha256:984cdf8a73e96bc4c6923274b09c15a4323f8f836187ad5a80320cb0644b1102", size = 117425, upload-time = "2026-12-11T16:34:42.521Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/03/25/80680c6a4f337a79a93328b0d1383500430b0b4bba2542d58df2fb069044/pyrig-19.69.5-py3-none-any.whl", hash = "sha256:3d38013598acecd97b1bfc8967e38f484c12ff07df5aedbcc2e124106893ce8f", size = 177520, upload-time = "2026-12-09T13:35:14.214Z" },
+    { url = "https://files.pythonhosted.org/packages/0b/d2/009c5a2e5aaef551bd181bad67bf731210efe8f0250155a461466d4b4c04/pyrig-19.70.0-py3-none-any.whl", hash = "sha256:91ebd78ed0037cfe3cdb3aff79bcb4e362414dbce87b4ad311689871d1843bb2", size = 177520, upload-time = "2026-12-11T16:34:39.543Z" },
 ]
 
 [[package]]
