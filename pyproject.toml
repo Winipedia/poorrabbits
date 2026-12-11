@@ -1,6 +1,6 @@
 [project]
 name = "poorrabbits"
-version = "0.2.2"
+version = "0.2.3"
 description = "A social media platform to tell people why you are a poor rabbit."
 readme = "README.md"
 requires-python = ">=3.15"
@@ -38,6 +38,7 @@ dev = [
   "bandit>=1.9.4",
   "deptry>=0.25.1",
   "detect-secrets>=1.5.0",
+  "hadolint-py>=2.16.1.0",
   "hypofuzz>=25.11.1",
   "hypothesis>=6.170.34",
   "mkdocstrings[python]>=1.0.8",

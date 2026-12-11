@@ -193,6 +193,23 @@ groups = [
 priority = 10
 
 [[repos.hooks]]
+id = "lint-containerfile"
+name = "lint containerfile"
+language = "system"
+entry = "uv run hadolint"
+args = [
+  "--failure-threshold=style",
+]
+files = "^Containerfile$"
+stages = [
+  "pre-commit",
+]
+groups = [
+  "all",
+]
+priority = 10
+
+[[repos.hooks]]
 id = "lint-python-order"
 name = "lint python order"
 language = "system"
