@@ -919,7 +919,7 @@ wheels = [
 
 [[package]]
 name = "poorrabbits"
-version = "0.2.9"
+version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "psycopg", extra = ["binary"] },
@@ -1341,7 +1341,7 @@ wheels = [
 
 [[package]]
 name = "pyrig-webapp"
-version = "0.40.4"
+version = "0.40.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyrig" },
@@ -1350,9 +1350,9 @@ dependencies = [
     { name = "pyrig-runtime" },
     { name = "reflex" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3f/64/2257a137fd43abcf9214d8692061a94a94fd0dddc414ff3ca61c0c557d6b/pyrig_webapp-0.40.4.tar.gz", hash = "sha256:911da1170d98e463855b942dd7045c24fb40dbe9e685b2fd63792d95b4256e91", size = 22180, upload-time = "2026-12-11T21:33:58.595Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e0/b4/97c318ae9b1ec71bdc26a47429dda888db523c2270b7d0fcaf21fd72f392/pyrig_webapp-0.40.7.tar.gz", hash = "sha256:c77f72232530674e49e35514cb9b3567dae998bc1de0210950459f07a7c081cd", size = 22196, upload-time = "2026-12-11T23:05:15.686Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cd/16/6577b4823bd450a75a27e09381eac6e78ad0c66586e5d1016c6b70b87219/pyrig_webapp-0.40.4-py3-none-any.whl", hash = "sha256:948dcb4107d5a74d9a86f3ea4223c81eb24d75210e64eb97a66fc21d7c69e7f2", size = 34332, upload-time = "2026-12-11T21:33:57.488Z" },
+    { url = "https://files.pythonhosted.org/packages/42/de/dcd39f0cb8001a2894bb45ab8e759039c5d2d0409c4c8cc7b2b807141ff1/pyrig_webapp-0.40.7-py3-none-any.whl", hash = "sha256:ae3a39fe2b6bfd6b473071eb25adfc6a71e96223d786ebf3fbd383242ec9c45f", size = 34349, upload-time = "2026-12-11T23:05:14.779Z" },
 ]
 
 [[package]]
