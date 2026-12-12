@@ -9,7 +9,6 @@ lazy from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from poorrabbits.components.post import PostCardState
 from poorrabbits.models import post as post_module
 from poorrabbits.models.post import Post
-from poorrabbits.pages import index as index_module
 from poorrabbits.pages.index import IndexState, index
 
 
@@ -29,7 +28,6 @@ class TestIndexState:
         db_sessions: async_sessionmaker[AsyncSession],
     ) -> None:
         """Test method."""
-        monkeypatch.setattr(index_module, "session", db_sessions.begin)
         monkeypatch.setattr(post_module, "session", db_sessions.begin)
 
         async def check() -> None:
@@ -43,6 +41,7 @@ class TestIndexState:
             state = await root.get_state(IndexState)
             await IndexState.load_posts.fn(state)
             assert [value.text for value in state.posts.values()] == ["Post"]
+            assert state.comment_counts == {post.id: 1}
             card_state = await root.get_state(PostCardState)
             await PostCardState.like_post.fn(card_state, post.id)
             assert state.posts[post.id].likes == 1

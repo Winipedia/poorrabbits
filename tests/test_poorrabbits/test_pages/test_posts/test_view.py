@@ -45,9 +45,12 @@ class TestViewPostState:
             state = await root.get_state(ViewPostState)
             root.rx_router_page = PageData(params={"post_id": str(post.id)})
             await ViewPostState.load_post.fn(state)
+            assert state.comment_counts[post.id] == 0
             await ViewPostState.create_comment.fn(state, {"text": "Comment"})
 
             assert [comment.text for comment in state.comments] == ["Comment"]
+            assert state.comment_counts[post.id] == 1
+            assert state.comment_counts[state.comments[0].id] == 0
             assert state.posts[state.comments[0].id].text == "Comment"
             card_state = await root.get_state(PostCardState)
             await PostCardState.like_post.fn(card_state, state.comments[0].id)
@@ -58,6 +61,9 @@ class TestViewPostState:
                 assert comment.text == "Comment"
                 assert comment.parent_id == post.id
                 assert comment.likes == 1
+
+            await ViewPostState.create_comment.fn(state, {"text": "Another comment"})
+            assert state.comment_counts[post.id] == 2  # noqa: PLR2004
 
         asyncio.run(check())
 
@@ -83,6 +89,8 @@ class TestViewPostState:
             await ViewPostState.load_post.fn(state)
             assert state.posts[state.post.id].text == "Post"
             assert [comment.text for comment in state.comments] == ["Comment"]
+            assert state.comment_counts[post.id] == 1
+            assert state.comment_counts[state.comments[0].id] == 0
             assert state.posts[state.comments[0].id].text == "Comment"
             assert len(state.posts) == 2  # noqa: PLR2004
             card_state = await root.get_state(PostCardState)

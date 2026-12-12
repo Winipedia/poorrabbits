@@ -12,23 +12,53 @@ from poorrabbits.models.post import Post
 class TestPost:
     """Test class."""
 
-    def test_comments(self, db_sessions: async_sessionmaker[AsyncSession]) -> None:
-        """Test method."""
+    def test_comment_counts(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        db_sessions: async_sessionmaker[AsyncSession],
+    ) -> None:
+        """Test the direct reply counts for requested posts."""
+        monkeypatch.setattr(post_module, "session", db_sessions.begin)
 
         async def check() -> None:
             async with db_sessions.begin() as session:
                 post = Post(text="Post")
                 other = Post(text="Other")
-                session.add_all([post, other])
+                empty = Post(text="Empty")
+                session.add_all((post, other, empty))
                 await session.flush()
                 reply = Post(text="Reply", parent_id=post.id)
-                session.add_all([reply, Post(text="Other reply", parent_id=other.id)])
+                session.add_all((reply, Post(text="Other reply", parent_id=other.id)))
                 await session.flush()
                 session.add(Post(text="Nested reply", parent_id=reply.id))
 
-            async with db_sessions() as session:
-                comments = list(await session.scalars(post.comments()))
-                assert [comment.text for comment in comments] == ["Reply"]
+            counts = await Post.comment_counts(iter((post, reply, empty)))
+            assert counts == {post.id: 1, reply.id: 1, empty.id: 0}
+            assert await Post.comment_counts(()) == {}
+
+        asyncio.run(check())
+
+    def test_comments(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        db_sessions: async_sessionmaker[AsyncSession],
+    ) -> None:
+        """Test method."""
+        monkeypatch.setattr(post_module, "session", db_sessions.begin)
+
+        async def check() -> None:
+            async with db_sessions.begin() as session:
+                post = Post(text="Post")
+                other = Post(text="Other")
+                session.add_all((post, other))
+                await session.flush()
+                reply = Post(text="Reply", parent_id=post.id)
+                session.add_all((reply, Post(text="Other reply", parent_id=other.id)))
+                await session.flush()
+                session.add(Post(text="Nested reply", parent_id=reply.id))
+
+            comments = await post.comments()
+            assert tuple(comment.text for comment in comments) == ("Reply",)
 
         asyncio.run(check())
 
@@ -53,8 +83,13 @@ class TestPost:
 
         asyncio.run(check())
 
-    def test_posts(self, db_sessions: async_sessionmaker[AsyncSession]) -> None:
+    def test_posts(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        db_sessions: async_sessionmaker[AsyncSession],
+    ) -> None:
         """Test method."""
+        monkeypatch.setattr(post_module, "session", db_sessions.begin)
 
         async def check() -> None:
             async with db_sessions.begin() as session:
@@ -63,8 +98,7 @@ class TestPost:
                 await session.flush()
                 session.add(Post(text="Reply", parent_id=post.id))
 
-            async with db_sessions() as session:
-                posts = list(await session.scalars(Post.posts()))
-                assert [post.text for post in posts] == ["Post"]
+            posts = await Post.posts()
+            assert tuple(post.text for post in posts) == ("Post",)
 
         asyncio.run(check())

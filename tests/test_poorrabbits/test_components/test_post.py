@@ -24,6 +24,7 @@ def test_post_card() -> None:
     assert isinstance(card, rx.Component)
     assert "/post/1" in str(card)
     assert "Like post" in str(card)
+    assert "comments" in str(card)
 
 
 class TestPostCardState:
@@ -44,6 +45,7 @@ class TestPostCardState:
 
             state = PostCardState(
                 posts={post.id: post},
+                comment_counts={post.id: 0},
                 _reflex_internal_init=True,  # ty: ignore[unknown-argument]
             )
             await PostCardState.like_post.fn(state, post.id)

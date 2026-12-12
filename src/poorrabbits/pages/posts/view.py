@@ -69,15 +69,16 @@ class ViewPostState(PostCardState):
             db.add(comment)
         self.posts[comment.id] = comment
         self.comments.append(comment)
+        self.comment_counts[comment.id] = 0
+        self.comment_counts[self.post.id] += 1
 
     @rx.event
     async def load_post(self) -> None:
         """Load the selected post and its direct replies."""
         post_id = int(self.post_id)  # ty: ignore[missing-attribute]
         async with session() as db:
-            post = await db.get_one(Post, post_id)
-            comments = list(await db.scalars(post.comments()))
+            self.post = await db.get_one(Post, post_id)
 
-        self.post = post
-        self.comments = comments
-        self.posts = {post.id: post, **{comment.id: comment for comment in comments}}
+        self.comments = list(await self.post.comments())
+        self.posts = {item.id: item for item in (self.post, *self.comments)}
+        self.comment_counts = await Post.comment_counts(self.posts.values())

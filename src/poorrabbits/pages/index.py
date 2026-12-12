@@ -3,7 +3,6 @@
 import reflex as rx
 
 from poorrabbits.components.post import PostCardState, post_card
-from poorrabbits.core.database import session
 from poorrabbits.core.routing import redirect_page
 from poorrabbits.models.post import Post
 from poorrabbits.pages.posts.create import create_post
@@ -37,5 +36,5 @@ class IndexState(PostCardState):
     @rx.event
     async def load_posts(self) -> None:
         """Load posts that do not have a parent post."""
-        async with session() as db:
-            self.posts = {post.id: post for post in await db.scalars(Post.posts())}
+        self.posts = {post.id: post for post in await Post.posts()}
+        self.comment_counts = await Post.comment_counts(self.posts.values())
