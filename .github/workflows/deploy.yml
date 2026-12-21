@@ -3,6 +3,8 @@
 "on":
   "workflow_call":
     "secrets":
+      "BIND_IP":
+        "required": true
       "DATABASE_PASSWORD":
         "required": true
       "REPO_TOKEN":
@@ -48,6 +50,7 @@
     "permissions":
       "contents": "read"
     "secrets":
+      "BIND_IP": "${{ secrets.BIND_IP }}"
       "DATABASE_PASSWORD": "${{ secrets.DATABASE_PASSWORD }}"
       "SITE_ADDRESS": "${{ secrets.SITE_ADDRESS }}"
       "SSH_HOST": "${{ secrets.SSH_HOST }}"

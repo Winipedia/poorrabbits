@@ -70,6 +70,7 @@
       "packages": "write"  # required
       "pages": "write"  # required
     "secrets":
+      "BIND_IP": "${{ secrets.BIND_IP }}"
       "DATABASE_PASSWORD": "${{ secrets.DATABASE_PASSWORD }}"
       "REPO_TOKEN": "${{ secrets.REPO_TOKEN }}"
       "SITE_ADDRESS": "${{ secrets.SITE_ADDRESS }}"

@@ -196,7 +196,10 @@ priority = 10
 id = "lint-compose"
 name = "lint compose"
 language = "system"
-entry = "uv run compose-lint"
+entry = "uv run compose-lint check"
+args = [
+  "--fail-on=low",
+]
 types = [
   "yaml",
 ]

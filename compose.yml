@@ -8,6 +8,13 @@
       "PGUSER": "postgres"
       "REFLEX_ASYNC_DB_URL": "postgresql+psycopg://"
       "REFLEX_DB_URL": "postgresql+psycopg://"
+    "tmpfs":
+      - "/home/appuser:U,mode=700"
+      - "/poorrabbits/.states:U,mode=700"
+      - "/poorrabbits/.web:U,mode=700"
+      - "/poorrabbits/assets/external:U,mode=700"
+      - "/poorrabbits/reflex.lock:U,mode=700"
+      - "/poorrabbits/uploaded_files:U,mode=700"
     "depends_on":
       "database":
         "condition": "service_healthy"
@@ -24,12 +31,19 @@
           urlopen('http://localhost:3000/_health')
       "start_period": "120s"
       "start_interval": "1s"
+    "deploy":
+      "resources":
+        "limits":
+          "cpus": "4"
+          "memory": "4G"
+    "read_only": true
     "cap_drop":
       - "ALL"
     "security_opt":
       - "no-new-privileges:true"
   "database":
-    "image": "docker.io/library/postgres:latest"
+    # ryl disable-line rule:line-length
+    "image": "docker.io/library/postgres:19.0@sha256:f8f9045d6c44914ba11f543c384de341695e210d2af440c6b82a409de20a80c6"
     "pull_policy": "always"
     "environment":
       "POSTGRES_PASSWORD": "${DATABASE_PASSWORD:?}"
@@ -47,6 +61,12 @@
         - "--username=postgres"
       "start_period": "30s"
       "start_interval": "1s"
+    "deploy":
+      "resources":
+        "limits":
+          "cpus": "4"
+          "memory": "16G"
+    "read_only": true
     "cap_drop":
       - "ALL"
     "cap_add":
@@ -66,29 +86,46 @@
       "PGUSER": "postgres"
       "REFLEX_ASYNC_DB_URL": "postgresql+psycopg://"
       "REFLEX_DB_URL": "postgresql+psycopg://"
+    "tmpfs":
+      - "/home/appuser:U,mode=700"
+      - "/poorrabbits/.states:U,mode=700"
+      - "/poorrabbits/.web:U,mode=700"
+      - "/poorrabbits/assets/external:U,mode=700"
+      - "/poorrabbits/reflex.lock:U,mode=700"
+      - "/poorrabbits/uploaded_files:U,mode=700"
     "depends_on":
       "database":
         "condition": "service_healthy"
     "restart": "no"
+    "deploy":
+      "resources":
+        "limits":
+          "cpus": "1"
+          "memory": "1G"
+    "read_only": true
     "cap_drop":
       - "ALL"
     "security_opt":
       - "no-new-privileges:true"
   "web-server":
-    "image": "docker.io/library/caddy:latest"
+    # ryl disable-line rule:line-length
+    "image": "docker.io/library/caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7"
     "pull_policy": "always"
     "environment":
       "SITE_ADDRESS": "${SITE_ADDRESS:-localhost}"
     "ports":
       -
         "target": 443
+        "host_ip": "${BIND_IP:-127.0.0.1}"
         "published": 8443
       -
         "target": 443
+        "host_ip": "${BIND_IP:-127.0.0.1}"
         "published": 8443
         "protocol": "udp"
       -
         "target": 80
+        "host_ip": "${BIND_IP:-127.0.0.1}"
         "published": 8080
     "volumes":
       -
@@ -112,6 +149,12 @@
         - "http://localhost:2019/config/"
       "start_period": "10s"
       "start_interval": "1s"
+    "deploy":
+      "resources":
+        "limits":
+          "cpus": "1"
+          "memory": "1G"
+    "read_only": true
     "cap_drop":
       - "ALL"
     "cap_add":
